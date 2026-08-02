@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Приглашение на свидание ❤️</title>
+  <style>
+    /* ----- CSS-переменные для тем (будут переопределяться через классы) ----- */
+    :root {
+      --bg-start: #1a0b0b;
+      --bg-end: #2e1414;
+      --card-bg: rgba(30, 12, 12, 0.75);
+      --card-border: rgba(255, 180, 200, 0.2);
+      --title-color: #ffe3e8;
+      --sub-color: #fbcad0;
+      --question-color-start: #ffb3c6;
+      --question-color-end: #ff8aa8;
+      --btn-yes-bg: linear-gradient(145deg, #ff4d7a, #e63462);
+      --btn-yes-shadow: rgba(255, 50, 90, 0.4);
+      --btn-no-bg: rgba(50, 30, 30, 0.7);
+      --btn-no-border: rgba(255, 120, 120, 0.25);
+      --btn-no-color: #ffcfcf;
+      --response-bg: rgba(255, 220, 230, 0.08);
+      --response-border: rgba(255, 180, 200, 0.15);
+      --text-light: #ffe6ec;
+      --heart-color: rgba(255, 120, 160, 0.25);
+      --heart-shadow: rgba(255, 80, 130, 0.3);
+      --settings-icon-color: #ffb3c6;
+      --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Тема "Красная" */
+    .theme-red {
+      --bg-start: #1a0808;
+      --bg-end: #3a1010;
+      --card-bg: rgba(40, 12, 12, 0.8);
+      --card-border: rgba(255, 100, 100, 0.3);
+      --title-color: #ffd6d6;
+      --sub-color: #f5baba;
+      --question-color-start: #ff8a8a;
+      --question-color-end: #ff5e5e;
+      --btn-yes-bg: linear-gradient(145deg, #e63434, #b31b1b);
+      --btn-yes-shadow: rgba(255, 0, 0, 0.5);
+      --btn-no-bg: rgba(60, 20, 20, 0.8);
+      --btn-no-border: rgba(255, 80, 80, 0.4);
+      --btn-no-color: #ffbbbb;
+      --response-bg: rgba(255, 180, 180, 0.12);
+      --response-border: rgba(255, 100, 100, 0.2);
+      --text-light: #ffd6d6;
+      --heart-color: rgba(255, 80, 80, 0.25);
+      --heart-shadow: rgba(255, 0, 0, 0.3);
+      --settings-icon-color: #ff8a8a;
+    }
+
+    /* Тема "Фиолетовая" */
+    .theme-purple {
+      --bg-start: #120b1a;
+      --bg-end: #2a1a3a;
+      --card-bg: rgba(25, 12, 40, 0.8);
+      --card-border: rgba(200, 150, 255, 0.25);
+      --title-color: #efe0ff;
+      --sub-color: #dcc4ff;
+      --question-color-start: #d4aaff;
+      --question-color-end: #b77aff;
+      --btn-yes-bg: linear-gradient(145deg, #b366ff, #8a3dcc);
+      --btn-yes-shadow: rgba(150, 50, 255, 0.5);
+      --btn-no-bg: rgba(40, 20, 60, 0.8);
+      --btn-no-border: rgba(200, 150, 255, 0.3);
+      --btn-no-color: #e6d0ff;
+      --response-bg: rgba(200, 150, 255, 0.1);
+      --response-border: rgba(200, 150, 255, 0.2);
+      --text-light: #efe0ff;
+      --heart-color: rgba(180, 120, 255, 0.25);
+      --heart-shadow: rgba(150, 50, 255, 0.3);
+      --settings-icon-color: #d4aaff;
+    }
+
+    /* Тема "Синяя" */
+    .theme-blue {
+      --bg-start: #0a0f1a;
+      --bg-end: #14243a;
+      --card-bg: rgba(10, 20, 40, 0.8);
+      --card-border: rgba(100, 180, 255, 0.25);
+      --title-color: #d6eaff;
+      --sub-color: #b0d4ff;
+      --question-color-start: #7fbfff;
+      --question-color-end: #4a9eff;
+      --btn-yes-bg: linear-gradient(145deg, #4a9eff, #1f6dc9);
+      --btn-yes-shadow: rgba(50, 130, 255, 0.5);
+      --btn-no-bg: rgba(20, 40, 70, 0.8);
+      --btn-no-border: rgba(100, 180, 255, 0.3);
+      --btn-no-color: #c2dfff;
+      --response-bg: rgba(100, 180, 255, 0.08);
+      --response-border: rgba(100, 180, 255, 0.15);
+      --text-light: #d6eaff;
+      --heart-color: rgba(80, 160, 255, 0.2);
+      --heart-shadow: rgba(50, 130, 255, 0.3);
+      --settings-icon-color: #7fbfff;
+    }
+
+    /* ----- НОВЫЕ ТЕМЫ ----- */
+    /* Зелёная */
+    .theme-green {
+      --bg-start: #0a1a0a;
+      --bg-end: #143014;
+      --card-bg: rgba(10, 30, 10, 0.8);
+      --card-border: rgba(100, 255, 150, 0.25);
+      --title-color: #d6ffd6;
+      --sub-color: #b0f5b0;
+      --question-color-start: #7fff7f;
+      --question-color-end: #4aff4a;
+      --btn-yes-bg: linear-gradient(145deg, #4aff4a, #1fa31f);
+      --btn-yes-shadow: rgba(50, 255, 50, 0.5);
+      --btn-no-bg: rgba(20, 60, 20, 0.8);
+      --btn-no-border: rgba(100, 255, 100, 0.3);
+      --btn-no-color: #c2ffc2;
+      --response-bg: rgba(100, 255, 150, 0.08);
+      --response-border: rgba(100, 255, 150, 0.15);
+      --text-light: #d6ffd6;
+      --heart-color: rgba(80, 255, 80, 0.2);
+      --heart-shadow: rgba(50, 255, 50, 0.3);
+      --settings-icon-color: #7fff7f;
+    }
+
+    /* Оранжевая */
+    .theme-orange {
+      --bg-start: #1a0f0a;
+      --bg-end: #3a1f10;
+      --card-bg: rgba(40, 20, 10, 0.8);
+      --card-border: rgba(255, 180, 100, 0.3);
+      --title-color: #ffeed6;
+      --sub-color: #f5dbb0;
+      --question-color-start: #ffb87f;
+      --question-color-end: #ff914a;
+      --btn-yes-bg: linear-gradient(145deg, #ff914a, #cc6a1f);
+      --btn-yes-shadow: rgba(255, 130, 50, 0.5);
+      --btn-no-bg: rgba(60, 30, 20, 0.8);
+      --btn-no-border: rgba(255, 180, 100, 0.3);
+      --btn-no-color: #ffddc2;
+      --response-bg: rgba(255, 180, 100, 0.08);
+      --response-border: rgba(255, 180, 100, 0.15);
+      --text-light: #ffeed6;
+      --heart-color: rgba(255, 160, 80, 0.2);
+      --heart-shadow: rgba(255, 130, 50, 0.3);
+      --settings-icon-color: #ffb87f;
+    }
+
+    /* Золотая */
+    .theme-gold {
+      --bg-start: #1a140a;
+      --bg-end: #3a2a10;
+      --card-bg: rgba(40, 30, 10, 0.8);
+      --card-border: rgba(255, 215, 100, 0.3);
+      --title-color: #fff5d6;
+      --sub-color: #f5eab0;
+      --question-color-start: #ffd97f;
+      --question-color-end: #ffc44a;
+      --btn-yes-bg: linear-gradient(145deg, #ffc44a, #d49a1f);
+      --btn-yes-shadow: rgba(255, 200, 50, 0.5);
+      --btn-no-bg: rgba(60, 40, 20, 0.8);
+      --btn-no-border: rgba(255, 215, 100, 0.3);
+      --btn-no-color: #fff0c2;
+      --response-bg: rgba(255, 215, 100, 0.08);
+      --response-border: rgba(255, 215, 100, 0.15);
+      --text-light: #fff5d6;
+      --heart-color: rgba(255, 215, 80, 0.2);
+      --heart-shadow: rgba(255, 200, 50, 0.3);
+      --settings-icon-color: #ffd97f;
+    }
+
+    /* Неоновая */
+    .theme-neon {
+      --bg-start: #0a0a1a;
+      --bg-end: #1a0a2a;
+      --card-bg: rgba(20, 10, 40, 0.85);
+      --card-border: rgba(200, 100, 255, 0.4);
+      --title-color: #f0d6ff;
+      --sub-color: #dbb0ff;
+      --question-color-start: #d47fff;
+      --question-color-end: #a64aff;
+      --btn-yes-bg: linear-gradient(145deg, #d47fff, #8a3dcc);
+      --btn-yes-shadow: rgba(180, 50, 255, 0.6);
+      --btn-no-bg: rgba(40, 20, 60, 0.8);
+      --btn-no-border: rgba(200, 100, 255, 0.4);
+      --btn-no-color: #e6d0ff;
+      --response-bg: rgba(200, 100, 255, 0.12);
+      --response-border: rgba(200, 100, 255, 0.2);
+      --text-light: #f0d6ff;
+      --heart-color: rgba(200, 100, 255, 0.25);
+      --heart-shadow: rgba(180, 50, 255, 0.4);
+      --settings-icon-color: #d47fff;
+    }
+
+    /* Общие стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, var(--bg-start), var(--bg-end));
+      font-family: var(--font-family);
+      padding: 20px;
+      overflow-x: hidden;
+      transition: background 0.5s ease, font-family 0.3s;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -80px;
+      font-size: 28px;
+      color: var(--heart-color);
+      animation: floatUp linear infinite;
+      user-select: none;
+      text-shadow: 0 0 12px var(--heart-shadow);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.7); opacity: 0.4; }
+      50% { opacity: 0.9; transform: translateY(-50vh) rotate(25deg) scale(1.2); }
+      100% { transform: translateY(-110vh) rotate(-15deg) scale(0.8); opacity: 0.1; }
+    }
+
+    /* Карточка */
+    .invitation-card {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 48px;
+      padding: 40px 28px 44px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--card-border), 0 0 40px rgba(255, 70, 120, 0.2);
+      border: 1px solid var(--card-border);
+      transition: box-shadow 0.3s ease, background 0.5s ease, border 0.5s ease, font-family 0.3s;
+      text-align: center;
+    }
+
+    .invitation-card:hover {
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 150, 180, 0.3), 0 0 70px rgba(255, 70, 120, 0.3);
+    }
+
+    /* Кнопка настроек */
+    .settings-toggle {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--settings-icon-color);
+      opacity: 0.6;
+      transition: opacity 0.3s, transform 0.3s;
+      padding: 8px;
+      line-height: 1;
+      z-index: 25;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+    }
+
+    .settings-toggle:hover {
+      opacity: 1;
+      transform: rotate(60deg);
+    }
+
+    /* Контейнер для эмодзи или фото */
+    .image-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .emoji-big {
+      font-size: 64px;
+      line-height: 1.2;
+      filter: drop-shadow(0 6px 12px rgba(255, 50, 100, 0.3));
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .photo-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--card-border);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      display: none;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .photo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--title-color);
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 20px rgba(255, 80, 130, 0.4);
+      word-break: break-word;
+      transition: color 0.4s;
+    }
+
+    .sub-title {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--sub-color);
+      background: rgba(255, 120, 160, 0.12);
+      padding: 12px 18px;
+      border-radius: 60px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--card-border);
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+      transition: color 0.4s, background 0.4s, border 0.4s;
+    }
+
+    .question {
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin: 16px 0 32px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(135deg, var(--question-color-start), var(--question-color-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: background 0.5s;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 8px;
+      position: relative;
+      min-height: 80px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 60px;
+      padding: 16px 40px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.5px;
+      min-width: 140px;
+      background: var(--btn-no-bg);
+      color: var(--btn-no-color);
+      border: 1px solid var(--btn-no-border);
+      transition: background 0.4s, color 0.4s, border 0.4s, box-shadow 0.4s;
+    }
+
+    .btn-yes {
+      background: var(--btn-yes-bg);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 28px var(--btn-yes-shadow);
+      transition: all 0.3s ease;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 16px 36px var(--btn-yes-shadow);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.95);
+    }
+
+    .btn-no {
+      background: var(--btn-no-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--btn-no-border);
+      color: var(--btn-no-color);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      transition: all 0.15s ease;
+      touch-action: none;
+    }
+
+    .btn-no:hover {
+      background: rgba(70, 40, 40, 0.8);
+      border-color: rgba(255, 100, 100, 0.4);
+      transform: scale(0.98);
+    }
+
+    .btn-no.hidden-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.8);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .response-block {
+      margin-top: 28px;
+      padding: 20px 14px;
+      background: var(--response-bg);
+      border-radius: 80px;
+      border: 1px solid var(--response-border);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      display: none;
+    }
+
+    .response-block.show {
+      display: block;
+      animation: fadePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes fadePop {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .response-text {
+      font-size: 1.6rem;
+      color: var(--text-light);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: color 0.4s;
+    }
+
+    .response-text span {
+      background: rgba(255, 100, 150, 0.2);
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-size: 1.3rem;
+      border: 1px solid var(--response-border);
+    }
+
+    /* Дополнительный текст после ответа */
+    .response-extra {
+      margin-top: 16px;
+      font-size: 1.2rem;
+      color: var(--text-light);
+      opacity: 0.9;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .response-extra .big-emoji {
+      font-size: 2rem;
+      display: inline-block;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    /* ----- Календарь и таймер ----- */
+    .date-time-picker {
+      margin-top: 20px;
+      padding: 16px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 40px;
+      border: 1px solid var(--card-border);
+      transition: all 0.3s;
+    }
+
+    .date-time-picker label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .date-time-picker input[type="datetime-local"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 30px;
+      border: 1px solid var(--card-border);
+      background: rgba(0,0,0,0.3);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    .date-time-picker input[type="datetime-local"]:focus {
+      border-color: var(--question-color-start);
+    }
+
+    .date-time-picker .btn-set-date {
+      margin-top: 12px;
+      background: var(--btn-yes-bg);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 16px var(--btn-yes-shadow);
+    }
+
+    .date-time-picker .btn-set-date:hover {
+      transform: scale(1.05);
+    }
+
+    .timer-container {
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 40px;
+      display: none;
+    }
+
+    .timer-container.show {
+      display: block;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .timer-title {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .timer-display {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-unit {
+      text-align: center;
+      background: rgba(255,255,255,0.06);
+      padding: 6px 14px;
+      border-radius: 20px;
+      min-width: 70px;
+    }
+
+    .timer-unit .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-light);
+      line-height: 1.2;
+    }
+
+    .timer-unit .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      opacity: 0.6;
+      color: var(--text-light);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-light);
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 10px;
+      backdrop-filter: blur(4px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 150, 180, 0.5);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.95);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: rgba(255, 200, 210, 0.25);
+      letter-spacing: 0.3px;
+      border-top: 1px solid rgba(255, 200, 210, 0.06);
+      padding-top: 20px;
+      transition: color 0.4s;
+    }
+
+    /* ----- Эффект конфетти (сердечки) ----- */
+    .confetti-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 32px;
+      animation: confettiFall linear forwards;
+      user-select: none;
+      text-shadow: 0 0 12px rgba(255, 80, 130, 0.5);
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3);
+      }
+    }
+
+    /* ----- Модальное окно настроек ----- */
+    .settings-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .settings-overlay.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .settings-modal {
+      background: #1e1219;
+      border-radius: 40px;
+      max-width: 520px;
+      width: 100%;
+      padding: 32px 28px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(255, 200, 200, 0.15);
+      position: relative;
+      color: #f0dce0;
+      animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .settings-modal h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #ffd6e0;
+      letter-spacing: -0.3px;
+    }
+
+    .settings-close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 30px;
+      color: #ffb3c6;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+
+    .settings-close:hover {
+      opacity: 1;
+    }
+
+    .settings-group {
+      margin-bottom: 16px;
+    }
+
+    .settings-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #f0c8d0;
+      margin-bottom: 4px;
+    }
+
+    .settings-group input,
+    .settings-group select,
+    .settings-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 200, 200, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff5f7;
+      font-size: 0.95rem;
+      transition: border 0.3s, background 0.3s;
+      outline: none;
+      backdrop-filter: blur(4px);
+      font-family: inherit;
+    }
+
+    .settings-group input:focus,
+    .settings-group select:focus,
+    .settings-group textarea:focus {
+      border-color: rgba(255, 150, 180, 0.6);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .settings-group input::placeholder,
+    .settings-group textarea::placeholder {
+      color: rgba(255, 200, 200, 0.3);
+    }
+
+    .settings-group textarea {
+      resize: vertical;
+      min-height: 50px;
+      border-radius: 20px;
+    }
+
+    .settings-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .settings-checkbox input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #ff4d7a;
+      cursor: pointer;
+    }
+
+    .settings-checkbox label {
+      font-size: 0.95rem;
+      color: #f0c8d0;
+      cursor: pointer;
+    }
+
+    .photo-controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .photo-controls .btn-secondary {
+      margin: 0;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+    }
+
+    .photo-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 200, 200, 0.3);
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .settings-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .settings-actions button {
+      padding: 12px 24px;
+      border-radius: 60px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      flex: 1 1 auto;
+      min-width: 100px;
+    }
+
+    .btn-apply {
+      background: linear-gradient(145deg, #ff4d7a, #e63462);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 50, 90, 0.3);
+    }
+
+    .btn-apply:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(255, 50, 90, 0.5);
+    }
+
+    .btn-random {
+      background: linear-gradient(145deg, #b366ff, #8a3dcc);
+      color: white;
+      box-shadow: 0 8px 20px rgba(150, 50, 255, 0.3);
+    }
+
+    .btn-random:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(150, 50, 255, 0.5);
+    }
+
+    .btn-reset-settings {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f0d0d0;
+      border: 1px solid rgba(255, 200, 200, 0.15);
+    }
+
+    .btn-reset-settings:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-close-settings {
+      background: transparent;
+      color: #b09098;
+      border: 1px solid rgba(255, 200, 200, 0.1);
+    }
+
+    .btn-close-settings:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .settings-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .settings-row .settings-group {
+      flex: 1;
+    }
+
+    /* Стили для скрытия сердечек */
+    .no-hearts .heart-float {
+      display: none !important;
+    }
+
+    /* Адаптив */
+    @media (max-width: 480px) {
+      .invitation-card {
+        padding: 32px 16px 30px;
+        border-radius: 36px;
+      }
+      .title {
+        font-size: 1.9rem;
+      }
+      .question {
+        font-size: 1.6rem;
+        margin: 12px 0 24px;
+      }
+      .btn {
+        padding: 14px 24px;
+        font-size: 1.2rem;
+        min-width: 120px;
+        gap: 6px;
+      }
+      .button-group {
+        gap: 14px;
+        min-height: 70px;
+      }
+      .photo-circle {
+        width: 80px;
+        height: 80px;
+      }
+      .emoji-big {
+        font-size: 48px;
+      }
+      .settings-modal {
+        padding: 24px 16px;
+      }
+      .settings-toggle {
+        font-size: 24px;
+        top: 12px;
+        right: 14px;
+      }
+      .settings-row {
+        flex-direction: column;
+        gap: 0;
+      }
+      .confetti-heart {
+        font-size: 24px;
+      }
+      .timer-unit .number {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .btn {
+        padding: 12px 16px;
+        font-size: 1rem;
+        min-width: 100px;
+      }
+      .question {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Фон с сердечками -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Главная карточка -->
+  <main class="invitation-card" id="invitationCard" role="main" aria-label="Приглашение на свидание">
+    <!-- Кнопка открытия настроек -->
+    <button class="settings-toggle" id="settingsToggle" aria-label="Настройки" title="Настроить приглашение">⚙️</button>
+
+    <!-- Контейнер для эмодзи или фото -->
+    <div class="image-container">
+      <span class="emoji-big" id="mainEmoji">💌</span>
+      <div class="photo-circle" id="photoCircle">
+        <img id="photoImg" src="" alt="Фото">
+      </div>
+    </div>
+
+    <h1 class="title" id="titleText">Ты мне очень нравишься</h1>
+    <div class="sub-title">✨ одно маленькое, но важное приглашение ✨</div>
+
+    <p class="question" id="questionText">Пойдёшь со мной на свидание?</p>
+
+    <div class="button-group" id="buttonGroup">
+      <button class="btn btn-yes" id="btnYes">💖 Да!</button>
+      <button class="btn btn-no" id="btnNo">😅 Нет</button>
+    </div>
+
+    <div class="response-block" id="responseBlock">
+      <div class="response-text" id="responseText">
+        <span>❤️‍🔥</span> Ура! Я так рад(а)! ❤️‍🔥
+        <span>🥰</span>
+      </div>
+      <div class="response-extra" id="responseExtra">
+        <span class="big-emoji">💃</span> Ты сделала мой день! <span class="big-emoji">🌟</span>
+      </div>
+
+      <!-- Блок выбора даты и таймера -->
+      <div class="date-time-picker" id="datePicker">
+        <label for="dateTimeInput">📅 Выбери дату и время свидания:</label>
+        <input type="datetime-local" id="dateTimeInput">
+        <button class="btn-set-date" id="setDateTimeBtn">🗓️ Установить</button>
+      </div>
+
+      <div class="timer-container" id="timerContainer">
+        <div class="timer-title">⏳ Осталось до встречи:</div>
+        <div class="timer-display" id="timerDisplay">
+          <div class="timer-unit"><div class="number" id="days">0</div><div class="label">дней</div></div>
+          <div class="timer-unit"><div class="number" id="hours">0</div><div class="label">часов</div></div>
+          <div class="timer-unit"><div class="number" id="minutes">0</div><div class="label">минут</div></div>
+          <div class="timer-unit"><div class="number" id="seconds">0</div><div class="label">секунд</div></div>
+        </div>
+        <button class="btn-secondary" id="clearTimerBtn">🔄 Очистить таймер</button>
+      </div>
+
+      <button class="btn-secondary" id="resetBtn">🔄 Заново</button>
+    </div>
+
+    <!-- Панель действий: кнопки "Заново" и "Поделиться" -->
+    <div class="action-bar">
+      <button class="btn-secondary" id="resetBtnMain">🔄 Заново</button>
+      <button class="btn-secondary" id="shareBtn">🔗 Поделиться</button>
+    </div>
+
+    <div class="footer-note">❤️ только для тебя</div>
+  </main>
+
+  <!-- Модальное окно настроек -->
+  <div class="settings-overlay" id="settingsOverlay">
+    <div class="settings-modal">
+      <button class="settings-close" id="settingsClose" aria-label="Закрыть настройки">✕</button>
+      <h2>Настройки приглашения</h2>
+
+      <div class="settings-group">
+        <label for="inputTitle">Заголовок</label>
+        <input type="text" id="inputTitle" placeholder="Например: Ты мне очень нравишься" maxlength="60">
+      </div>
+
+      <div class="settings-group">
+        <label for="inputQuestion">Текст вопроса</label>
+        <input type="text" id="inputQuestion" placeholder="Например: Пойдёшь со мной на свидание?" maxlength="80">
+      </div>
+
+      <div class="settings-group">
+        <label for="inputName">Имя получателя (вставится в вопрос)</label>
+        <input type="text" id="inputName" placeholder="Например: Аня" maxlength="30">
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-group">
+          <label for="inputBtnYes">Текст кнопки «Да»</label>
+          <input type="text" id="inputBtnYes" placeholder="💖 Да!" maxlength="30">
+        </div>
+        <div class="settings-group">
+          <label for="inputBtnNo">Текст кнопки «Нет»</label>
+          <input type="text" id="inputBtnNo" placeholder="😅 Нет" maxlength="30">
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-group">
+          <label for="inputMainEmoji">Главный эмодзи</label>
+          <input type="text" id="inputMainEmoji" placeholder="💌" maxlength="5">
+        </div>
+        <div class="settings-group">
+          <label for="inputYesEmoji">Эмодзи для «Да»</label>
+          <input type="text" id="inputYesEmoji" placeholder="💖" maxlength="5">
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label for="inputResponseText">Текст ответа (после «Да»)</label>
+        <textarea id="inputResponseText" rows="2" placeholder="Ура! Я так рад(а)! ❤️‍🔥"></textarea>
+      </div>
+
+      <div class="settings-group">
+        <label for="inputExtraText">Дополнительный текст (после ответа)</label>
+        <textarea id="inputExtraText" rows="2" placeholder="Ты сделала мой день! 🌟"></textarea>
+      </div>
+
+      <!-- Блок для фото -->
+      <div class="settings-group">
+        <label>Фото вместо эмодзи</label>
+        <div class="photo-controls">
+          <input type="file" id="photoInput" accept="image/*" style="display:none;">
+          <button class="btn-secondary" id="photoUploadBtn">📷 Загрузить</button>
+          <button class="btn-secondary" id="photoRemoveBtn" style="display:none;">❌ Убрать</button>
+          <div class="photo-preview" id="photoPreview">
+            <img id="photoPreviewImg" src="" alt="Предпросмотр">
+          </div>
+        </div>
+        <div style="font-size:0.8rem; color:rgba(255,200,200,0.4); margin-top:4px;">
+          Максимальный размер ~2 МБ (рекомендуется квадратное фото)
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label for="themeSelect">Цветовая тема</label>
+        <select id="themeSelect">
+          <option value="pink">Розовая</option>
+          <option value="red">Красная</option>
+          <option value="purple">Фиолетовая</option>
+          <option value="blue">Синяя</option>
+          <option value="green">Зелёная</option>
+          <option value="orange">Оранжевая</option>
+          <option value="gold">Золотая</option>
+          <option value="neon">Неоновая</option>
+        </select>
+      </div>
+
+      <div class="settings-group">
+        <label for="fontSelect">Стиль шрифта</label>
+        <select id="fontSelect">
+          <option value="'Segoe UI', system-ui, sans-serif">Современный (Sans-Serif)</option>
+          <option value="'Georgia', serif">Классический (Serif)</option>
+          <option value="'Comic Sans MS', 'Chalkboard SE', cursive">Игривый (Cursive)</option>
+          <option value="'Courier New', monospace">Моноширинный</option>
+        </select>
+      </div>
+
+      <div class="settings-checkbox">
+        <input type="checkbox" id="showHearts" checked>
+        <label for="showHearts">Показывать фоновые сердечки</label>
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn-apply" id="applySettings">Применить</button>
+        <button class="btn-random" id="randomSettings">🎲 Случайно</button>
+        <button class="btn-reset-settings" id="resetSettings">Сбросить</button>
+        <button class="btn-close-settings" id="closeSettings">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ---------- DOM-элементы ----------
+      const titleEl = document.getElementById('titleText');
+      const questionEl = document.getElementById('questionText');
+      const mainEmojiEl = document.getElementById('mainEmoji');
+      const photoCircle = document.getElementById('photoCircle');
+      const photoImg = document.getElementById('photoImg');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const responseBlock = document.getElementById('responseBlock');
+      const resetBtn = document.getElementById('resetBtn');
+      const resetBtnMain = document.getElementById('resetBtnMain');
+      const buttonGroup = document.getElementById('buttonGroup');
+      const responseText = document.getElementById('responseText');
+      const responseExtra = document.getElementById('responseExtra');
+      const heartsBg = document.getElementById('heartsBg');
+      const body = document.body;
+
+      // Элементы для даты и таймера
+      const dateTimeInput = document.getElementById('dateTimeInput');
+      const setDateTimeBtn = document.getElementById('setDateTimeBtn');
+      const timerContainer = document.getElementById('timerContainer');
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+      const clearTimerBtn = document.getElementById('clearTimerBtn');
+
+      // Элементы настроек
+      const settingsToggle = document.getElementById('settingsToggle');
+      const settingsOverlay = document.getElementById('settingsOverlay');
+      const settingsClose = document.getElementById('settingsClose');
+      const closeSettingsBtn = document.getElementById('closeSettings');
+      const inputTitle = document.getElementById('inputTitle');
+      const inputQuestion = document.getElementById('inputQuestion');
+      const inputName = document.getElementById('inputName');
+      const inputBtnYes = document.getElementById('inputBtnYes');
+      const inputBtnNo = document.getElementById('inputBtnNo');
+      const inputMainEmoji = document.getElementById('inputMainEmoji');
+      const inputYesEmoji = document.getElementById('inputYesEmoji');
+      const inputResponseText = document.getElementById('inputResponseText');
+      const inputExtraText = document.getElementById('inputExtraText');
+      const themeSelect = document.getElementById('themeSelect');
+      const fontSelect = document.getElementById('fontSelect');
+      const showHearts = document.getElementById('showHearts');
+      const applyBtn = document.getElementById('applySettings');
+      const randomBtn = document.getElementById('randomSettings');
+      const resetSettingsBtn = document.getElementById('resetSettings');
+
+      // Элементы для фото
+      const photoInput = document.getElementById('photoInput');
+      const photoUploadBtn = document.getElementById('photoUploadBtn');
+      const photoRemoveBtn = document.getElementById('photoRemoveBtn');
+      const photoPreview = document.getElementById('photoPreview');
+      const photoPreviewImg = document.getElementById('photoPreviewImg');
+
+      // Кнопка "Поделиться"
+      const shareBtn = document.getElementById('shareBtn');
+
+      // ---------- Состояние ----------
+      let isAnswered = false;
+      let currentTheme = 'pink';
+      let currentPhotoData = null;
+      let timerInterval = null;
+      let targetDate = null;
+
+      // ---------- Звук (Web Audio) ----------
+      function playYesSound() {
+        try {
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const notes = [523, 659, 784]; // до, ми, соль
+          notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.value = 0.15;
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3 + i * 0.12);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + i * 0.12);
+            osc.stop(audioCtx.currentTime + 0.3 + i * 0.12);
+          });
+        } catch (e) {
+          // если звук не поддерживается, игнорируем
+        }
+      }
+
+      // ---------- Секретный код ----------
+      const SECRET_CODE = 'love';
+      let typedBuffer = '';
+
+      function triggerSecret() {
+        titleEl.textContent = '💕 Ты — моя любовь! 💕';
+        questionEl.textContent = 'Ты согласна быть моей? ❤️';
+        body.className = 'theme-red';
+        currentTheme = 'red';
+        themeSelect.value = 'red';
+        questionEl.style.transition = 'transform 0.3s';
+        questionEl.style.transform = 'scale(1.1)';
+        setTimeout(() => { questionEl.style.transform = 'scale(1)'; }, 300);
+        typedBuffer = '';
+      }
+
+      document.addEventListener('keydown', function(e) {
+        const tag = e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const key = e.key.toLowerCase();
+        if (key.length === 1 && key.match(/[a-z0-9]/)) {
+          typedBuffer += key;
+          if (SECRET_CODE.startsWith(typedBuffer)) {
+            if (typedBuffer === SECRET_CODE) {
+              triggerSecret();
+            }
+          } else {
+            typedBuffer = '';
+          }
+        } else {
+          if (!['Control','Shift','Alt','Meta','CapsLock'].includes(e.key)) {
+            typedBuffer = '';
+          }
+        }
+      });
+
+      // ---------- Эффект конфетти ----------
+      function fireConfettiHearts() {
+        const emojis = ['❤️', '💕', '💗', '💖', '♥️', '🩷', '💘', '💝', '💟', '❣️'];
+        const count = 40 + Math.floor(Math.random() * 30);
+        const container = document.body;
+        for (let i = 0; i < count; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'confetti-heart';
+          heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          const size = 24 + Math.floor(Math.random() * 40);
+          heart.style.fontSize = size + 'px';
+          const startX = window.innerWidth / 2;
+          const startY = window.innerHeight / 2;
+          const angle = Math.random() * 2 * Math.PI;
+          const distance = 200 + Math.random() * 600;
+          const tx = Math.cos(angle) * distance;
+          const ty = Math.sin(angle) * distance - 200;
+          const rot = (Math.random() - 0.5) * 720;
+          heart.style.setProperty('--tx', tx + 'px');
+          heart.style.setProperty('--ty', ty + 'px');
+          heart.style.setProperty('--rot', rot + 'deg');
+          heart.style.left = startX + 'px';
+          heart.style.top = startY + 'px';
+          const duration = 1.5 + Math.random() * 1.5;
+          heart.style.animationDuration = duration + 's';
+          container.appendChild(heart);
+          setTimeout(() => {
+            if (heart.parentNode) heart.remove();
+          }, duration * 1000 + 100);
+        }
+      }
+
+      // ---------- Функции для фото ----------
+      function updatePhotoDisplay(photoData) {
+        if (photoData) {
+          mainEmojiEl.style.display = 'none';
+          photoCircle.style.display = 'block';
+          photoImg.src = photoData;
+          photoPreviewImg.src = photoData;
+          photoPreview.style.display = 'block';
+          photoRemoveBtn.style.display = 'inline-flex';
+        } else {
+          mainEmojiEl.style.display = 'block';
+          photoCircle.style.display = 'none';
+          photoImg.src = '';
+          photoPreview.style.display = 'none';
+          photoPreviewImg.src = '';
+          photoRemoveBtn.style.display = 'none';
+        }
+        currentPhotoData = photoData;
+      }
+
+      function handlePhotoUpload(file) {
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+          alert('Файл слишком большой. Пожалуйста, выберите изображение размером до 2 МБ.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const dataUrl = e.target.result;
+          updatePhotoDisplay(dataUrl);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ---------- Таймер ----------
+      function startTimer(date) {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        targetDate = date.getTime();
+        timerContainer.classList.add('show');
+        updateTimerDisplay();
+        timerInterval = setInterval(updateTimerDisplay, 1000);
+      }
+
+      function updateTimerDisplay() {
+        if (!targetDate) return;
+        const now = Date.now();
+        let diff = targetDate - now;
+        if (diff <= 0) {
+          daysEl.textContent = '0';
+          hoursEl.textContent = '0';
+          minutesEl.textContent = '0';
+          secondsEl.textContent = '0';
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+          return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff -= d * (1000 * 60 * 60 * 24);
+        const h = Math.floor(diff / (1000 * 60 * 60));
+        diff -= h * (1000 * 60 * 60);
+        const m = Math.floor(diff / (1000 * 60));
+        diff -= m * (1000 * 60);
+        const s = Math.floor(diff / 1000);
+        daysEl.textContent = d;
+        hoursEl.textContent = h.toString().padStart(2, '0');
+        minutesEl.textContent = m.toString().padStart(2, '0');
+        secondsEl.textContent = s.toString().padStart(2, '0');
+      }
+
+      function clearTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        targetDate = null;
+        timerContainer.classList.remove('show');
+        dateTimeInput.value = '';
+      }
+
+      // ---------- Генерация ссылки (без фото и таймера) ----------
+      function getSettingsObject() {
+        const title = titleEl.textContent;
+        const question = questionEl.textContent;
+        let name = '';
+        try {
+          const saved = localStorage.getItem('dateInviteSettings');
+          if (saved) {
+            const data = JSON.parse(saved);
+            name = data.name || '';
+          }
+        } catch (e) {}
+        const btnYesText = btnYes.textContent.trim();
+        const btnNoText = btnNo.textContent.trim();
+        const mainEmoji = mainEmojiEl.textContent;
+        const responseTxt = responseText.textContent.trim();
+        const extraTxt = responseExtra.textContent.trim();
+        const theme = body.className.replace('theme-', '') || 'pink';
+        const font = body.style.fontFamily || "'Segoe UI', system-ui, sans-serif";
+        const show = !body.classList.contains('no-hearts');
+        const yesEmoji = btnYesText.match(/^(\p{Emoji}|\p{Extended_Pictographic})/u)?.[0] || '💖';
+        return {
+          title,
+          question,
+          name,
+          btnYes: btnYesText,
+          btnNo: btnNoText,
+          mainEmoji,
+          yesEmoji,
+          responseText: responseTxt,
+          extraText: extraTxt,
+          theme,
+          font,
+          showHearts: show
+        };
+      }
+
+      function generateShareLink() {
+        const settings = getSettingsObject();
+        const json = JSON.stringify(settings);
+        const encoded = btoa(unescape(encodeURIComponent(json)));
+        const url = new URL(window.location.href);
+        url.searchParams.set('settings', encoded);
+        return url.toString();
+      }
+
+      function shareInvitation() {
+        const link = generateShareLink();
+        if (navigator.share) {
+          navigator.share({
+            title: 'Приглашение на свидание ❤️',
+            text: 'Посмотри, какое красивое приглашение!',
+            url: link
+          }).catch(() => {
+            copyToClipboard(link);
+          });
+        } else {
+          copyToClipboard(link);
+        }
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showNotification('Ссылка скопирована! 📋');
+          }).catch(() => {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showNotification('Ссылка скопирована! 📋');
+        } catch (e) {
+          alert('Не удалось скопировать ссылку. Вот она:\n' + text);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function showNotification(msg) {
+        const el = document.createElement('div');
+        el.textContent = msg;
+        el.style.position = 'fixed';
+        el.style.bottom = '30px';
+        el.style.left = '50%';
+        el.style.transform = 'translateX(-50%)';
+        el.style.background = 'rgba(0,0,0,0.8)';
+        el.style.color = '#fff';
+        el.style.padding = '14px 28px';
+        el.style.borderRadius = '60px';
+        el.style.fontSize = '1.1rem';
+        el.style.zIndex = '2000';
+        el.style.backdropFilter = 'blur(4px)';
+        el.style.border = '1px solid rgba(255,200,200,0.2)';
+        el.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+        document.body.appendChild(el);
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.5s';
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 500);
+        }, 2500);
+      }
+
+      // ---------- Применение настроек из URL ----------
+      function applySettingsFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        const encoded = params.get('settings');
+        if (encoded) {
+          try {
+            const json = decodeURIComponent(escape(atob(encoded)));
+            const settings = JSON.parse(json);
+            applyCustomization(settings, true);
+            inputTitle.value = settings.title || '';
+            inputQuestion.value = settings.question || '';
+            inputName.value = settings.name || '';
+            inputBtnYes.value = settings.btnYes || '';
+            inputBtnNo.value = settings.btnNo || '';
+            inputMainEmoji.value = settings.mainEmoji || '';
+            inputYesEmoji.value = settings.yesEmoji || '';
+            inputResponseText.value = settings.responseText || '';
+            inputExtraText.value = settings.extraText || '';
+            themeSelect.value = settings.theme || 'pink';
+            fontSelect.value = settings.font || "'Segoe UI', system-ui, sans-serif";
+            showHearts.checked = settings.showHearts !== undefined ? settings.showHearts : true;
+            applyCustomization(settings, false);
+          } catch (e) {
+            console.warn('Ошибка применения настроек из URL', e);
+          }
+        }
+      }
+
+      // ---------- Загрузка сохранённых настроек ----------
+      function loadSettings() {
+        try {
+          const saved = localStorage.getItem('dateInviteSettings');
+          if (saved) {
+            const data = JSON.parse(saved);
+            if (data.title) inputTitle.value = data.title;
+            if (data.question) inputQuestion.value = data.question;
+            if (data.name) inputName.value = data.name;
+            if (data.btnYes) inputBtnYes.value = data.btnYes;
+            if (data.btnNo) inputBtnNo.value = data.btnNo;
+            if (data.mainEmoji) inputMainEmoji.value = data.mainEmoji;
+            if (data.yesEmoji) inputYesEmoji.value = data.yesEmoji;
+            if (data.responseText) inputResponseText.value = data.responseText;
+            if (data.extraText) inputExtraText.value = data.extraText;
+            if (data.theme) themeSelect.value = data.theme;
+            if (data.font) fontSelect.value = data.font;
+            if (data.showHearts !== undefined) showHearts.checked = data.showHearts;
+            if (data.photoData) {
+              updatePhotoDisplay(data.photoData);
+            } else {
+              updatePhotoDisplay(null);
+            }
+            applyCustomization(data);
+          } else {
+            setDefaults();
+            applyCustomization({
+              title: 'Ты мне очень нравишься',
+              question: 'Пойдёшь со мной на свидание?',
+              name: '',
+              btnYes: '💖 Да!',
+              btnNo: '😅 Нет',
+              mainEmoji: '💌',
+              yesEmoji: '💖',
+              responseText: 'Ура! Я так рад(а)! ❤️‍🔥',
+              extraText: 'Ты сделала мой день! 🌟',
+              theme: 'pink',
+              font: "'Segoe UI', system-ui, sans-serif",
+              showHearts: true,
+              photoData: null
+            });
+          }
+        } catch (e) {
+          console.warn('Ошибка загрузки настроек', e);
+          setDefaults();
+        }
+      }
+
+      function setDefaults() {
+        inputTitle.value = 'Ты мне очень нравишься';
+        inputQuestion.value = 'Пойдёшь со мной на свидание?';
+        inputName.value = '';
+        inputBtnYes.value = '💖 Да!';
+        inputBtnNo.value = '😅 Нет';
+        inputMainEmoji.value = '💌';
+        inputYesEmoji.value = '💖';
+        inputResponseText.value = 'Ура! Я так рад(а)! ❤️‍🔥';
+        inputExtraText.value = 'Ты сделала мой день! 🌟';
+        themeSelect.value = 'pink';
+        fontSelect.value = "'Segoe UI', system-ui, sans-serif";
+        showHearts.checked = true;
+        updatePhotoDisplay(null);
+        photoInput.value = '';
+      }
+
+      // ---------- Применение кастомизации ----------
+      function applyCustomization(data, noSave = false) {
+        const title = data.title || 'Ты мне очень нравишься';
+        const question = data.question || 'Пойдёшь со мной на свидание?';
+        const name = data.name || '';
+        const btnYesText = data.btnYes || '💖 Да!';
+        const btnNoText = data.btnNo || '😅 Нет';
+        const mainEmoji = data.mainEmoji || '💌';
+        const yesEmoji = data.yesEmoji || '💖';
+        const responseTxt = data.responseText || 'Ура! Я так рад(а)! ❤️‍🔥';
+        const extraTxt = data.extraText || 'Ты сделала мой день! 🌟';
+        const theme = data.theme || 'pink';
+        const font = data.font || "'Segoe UI', system-ui, sans-serif";
+        const show = data.showHearts !== undefined ? data.showHearts : true;
+        const photoData = data.photoData || null;
+
+        titleEl.textContent = title;
+        if (name && name.trim() !== '') {
+          let q = question;
+          if (q.includes('{name}')) {
+            q = q.replace(/{name}/g, name.trim());
+          } else {
+            q = q.replace(/\?$/, '');
+            q = q + ', ' + name.trim() + '?';
+          }
+          questionEl.textContent = q;
+        } else {
+          questionEl.textContent = question;
+        }
+
+        if (photoData) {
+          updatePhotoDisplay(photoData);
+        } else {
+          mainEmojiEl.textContent = mainEmoji;
+          updatePhotoDisplay(null);
+        }
+
+        btnYes.innerHTML = btnYesText;
+        btnNo.innerHTML = btnNoText;
+        responseText.innerHTML = responseTxt.replace(/\n/g, '<br>');
+        responseExtra.innerHTML = extraTxt.replace(/\n/g, '<br>');
+
+        if (theme) {
+          body.className = 'theme-' + theme;
+          currentTheme = theme;
+          themeSelect.value = theme;
+        }
+
+        body.style.fontFamily = font;
+        document.querySelector('.invitation-card').style.fontFamily = font;
+
+        if (show) {
+          body.classList.remove('no-hearts');
+        } else {
+          body.classList.add('no-hearts');
+        }
+
+        if (!noSave) {
+          try {
+            const saveData = {
+              title: title,
+              question: question,
+              name: name,
+              btnYes: btnYesText,
+              btnNo: btnNoText,
+              mainEmoji: mainEmoji,
+              yesEmoji: yesEmoji,
+              responseText: responseTxt,
+              extraText: extraTxt,
+              theme: theme,
+              font: font,
+              showHearts: show,
+              photoData: photoData
+            };
+            localStorage.setItem('dateInviteSettings', JSON.stringify(saveData));
+          } catch (e) {}
+        }
+      }
+
+      // ---------- Случайная настройка ----------
+      function randomSettings() {
+        const themes = ['pink','red','purple','blue','green','orange','gold','neon'];
+        const fonts = [
+          "'Segoe UI', system-ui, sans-serif",
+          "'Georgia', serif",
+          "'Comic Sans MS', 'Chalkboard SE', cursive",
+          "'Courier New', monospace"
+        ];
+        const emojis = ['💌','❤️','💕','💗','💖','♥️','🩷','💘','💝','💟','❣️'];
+        const btnEmojis = ['💖','❤️','💕','💗','✨','🔥','💘','🥰','😍'];
+        const responses = [
+          'Ура! Я так рад(а)! ❤️‍🔥',
+          'Невероятно! Жду с нетерпением! 😍',
+          'Ты лучшая! 🥳💕',
+          'Согласие получено! 🎉❤️',
+          'О, да! Это будет чудесно! 🌟💖',
+          'Моё сердце тает! 💗😊'
+        ];
+        const extras = [
+          'Ты сделала мой день! 🌟',
+          'С тобой каждый миг — праздник! 🎉',
+          'Ты — моя муза! 💕',
+          'Спасибо, что согласилась! ❤️',
+          'Это лучший день! 🥰',
+          'Ты невероятна! 💖'
+        ];
+        const titles = [
+          'Ты мне очень нравишься',
+          'Ты — моё вдохновение',
+          'Каждый день с тобой — праздник',
+          'Ты самая прекрасная',
+          'Моё сердце бьётся для тебя',
+          'Ты — моя вселенная'
+        ];
+        const questions = [
+          'Пойдёшь со мной на свидание?',
+          'Хочешь провести вечер со мной?',
+          'Может, сходим в кино?',
+          'Я приглашаю тебя на ужин!',
+          'Составишь мне компанию?',
+          'Позволишь угостить тебя кофе?'
+        ];
+
+        const randomTheme = themes[Math.floor(Math.random() * themes.length)];
+        const randomFont = fonts[Math.floor(Math.random() * fonts.length)];
+        const randomMainEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+        const randomYesEmoji = btnEmojis[Math.floor(Math.random() * btnEmojis.length)];
+        const randomBtnYes = randomYesEmoji + ' ' + ['Да!','Конечно!','Ага!','Ещё бы!','С радостью!'][Math.floor(Math.random() * 5)];
+        const randomBtnNo = ['😅 Нет','🤔 Нет','😬 Нет','🙈 Нет','😏 Нет'][Math.floor(Math.random() * 5)];
+        const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+        const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+        const randomExtra = extras[Math.floor(Math.random() * extras.length)];
+        const randomName = ['Аня','Маша','Катя','Юля','Лена','Настя','Оля','Даша'][Math.floor(Math.random() * 8)];
+
+        inputTitle.value = randomTitle;
+        inputQuestion.value = randomQuestion;
+        inputName.value = randomName;
+        inputBtnYes.value = randomBtnYes;
+        inputBtnNo.value = randomBtnNo;
+        inputMainEmoji.value = randomMainEmoji;
+        inputYesEmoji.value = randomYesEmoji;
+        inputResponseText.value = randomResponse;
+        inputExtraText.value = randomExtra;
+        themeSelect.value = randomTheme;
+        fontSelect.value = randomFont;
+        showHearts.checked = Math.random() > 0.3;
+
+        applyBtn.click();
+      }
+
+      // ---------- Сброс настроек к дефолту ----------
+      function resetToDefaults() {
+        if (confirm('Сбросить все настройки к исходным?')) {
+          setDefaults();
+          applyBtn.click();
+          if (isAnswered) resetInvitation();
+          closeSettingsModal();
+        }
+      }
+
+      // ---------- Открыть / закрыть настройки ----------
+      function openSettingsModal() {
+        settingsOverlay.classList.add('open');
+        try {
+          const saved = localStorage.getItem('dateInviteSettings');
+          if (saved) {
+            const data = JSON.parse(saved);
+            inputTitle.value = data.title || titleEl.textContent;
+            inputQuestion.value = data.question || questionEl.textContent;
+            inputName.value = data.name || '';
+            inputBtnYes.value = data.btnYes || btnYes.textContent;
+            inputBtnNo.value = data.btnNo || btnNo.textContent;
+            inputMainEmoji.value = data.mainEmoji || mainEmojiEl.textContent;
+            inputYesEmoji.value = data.yesEmoji || btnYes.textContent.match(/^\p{Emoji}/u)?.[0] || '💖';
+            inputResponseText.value = data.responseText || responseText.textContent.trim();
+            inputExtraText.value = data.extraText || responseExtra.textContent.trim();
+            themeSelect.value = data.theme || currentTheme;
+            fontSelect.value = data.font || body.style.fontFamily || "'Segoe UI', system-ui, sans-serif";
+            showHearts.checked = data.showHearts !== undefined ? data.showHearts : true;
+            if (data.photoData) {
+              photoPreviewImg.src = data.photoData;
+              photoPreview.style.display = 'block';
+              photoRemoveBtn.style.display = 'inline-flex';
+            } else {
+              photoPreview.style.display = 'none';
+              photoRemoveBtn.style.display = 'none';
+            }
+          }
+        } catch (e) {}
+      }
+
+      function closeSettingsModal() {
+        settingsOverlay.classList.remove('open');
+      }
+
+      // ---------- Логика кнопок ----------
+      function resetInvitation() {
+        isAnswered = false;
+        responseBlock.classList.remove('show');
+        btnNo.classList.remove('hidden-btn');
+        btnYes.disabled = false;
+        btnNo.disabled = false;
+        btnNo.style.position = '';
+        btnNo.style.left = '';
+        btnNo.style.top = '';
+        btnNo.style.transform = '';
+        btnNo.style.transition = '';
+        btnNo.style.touchAction = '';
+        btnNo.style.opacity = '';
+        btnNo.style.pointerEvents = '';
+        btnNo.blur();
+        buttonGroup.style.display = 'flex';
+        clearTimer();
+        dateTimeInput.value = '';
+      }
+
+      function moveNoButton() {
+        if (isAnswered) return;
+        const card = document.querySelector('.invitation-card');
+        const cardRect = card.getBoundingClientRect();
+        const btnRect = btnNo.getBoundingClientRect();
+        const cardWidth = cardRect.width;
+        const cardHeight = cardRect.height;
+        const btnWidth = btnRect.width;
+        const btnHeight = btnRect.height;
+        const margin = 14;
+        let newX, newY;
+        let attempts = 0;
+        const maxAttempts = 30;
+        let overlap = true;
+
+        while (overlap && attempts < maxAttempts) {
+          newX = margin + Math.random() * (cardWidth - btnWidth - margin * 2);
+          newY = margin + Math.random() * (cardHeight - btnHeight - margin * 2);
+          attempts++;
+          const yesRect = btnYes.getBoundingClientRect();
+          const yesX = yesRect.left - cardRect.left;
+          const yesY = yesRect.top - cardRect.top;
+          const yesW = yesRect.width;
+          const yesH = yesRect.height;
+          const padding = 20;
+          const overlapX = (newX < yesX + yesW + padding) && (newX + btnWidth + padding > yesX);
+          const overlapY = (newY < yesY + yesH + padding) && (newY + btnHeight + padding > yesY);
+          const responseBlockHeight = 120;
+          const responseY = cardHeight - responseBlockHeight - 20;
+          const overlapResponse = (newY + btnHeight > responseY) && (newY < cardHeight - 20);
+          if (!overlapX && !overlapY && !overlapResponse) {
+            overlap = false;
+          }
+        }
+        if (overlap) {
+          newX = margin + Math.random() * (cardWidth - btnWidth - margin * 2);
+          newY = margin + Math.random() * (cardHeight - btnHeight - margin * 2);
+        }
+        btnNo.style.position = 'absolute';
+        btnNo.style.left = newX + 'px';
+        btnNo.style.top = newY + 'px';
+        btnNo.style.transform = 'scale(0.95) rotate(-2deg)';
+        btnNo.style.transition = 'left 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.15s';
+        btnNo.style.zIndex = '20';
+      }
+
+      function handleNoInteraction(e) {
+        if (isAnswered) return;
+        if (e.type === 'touchstart') e.preventDefault();
+        moveNoButton();
+      }
+
+      function handleNoClick(e) {
+        if (isAnswered) return;
+        e.preventDefault();
+        moveNoButton();
+      }
+
+      // ---------- Обработчики ----------
+      btnNo.addEventListener('mouseenter', handleNoInteraction);
+      btnNo.addEventListener('touchstart', handleNoInteraction, { passive: false });
+      btnNo.addEventListener('click', handleNoClick);
+
+      btnYes.addEventListener('click', function(e) {
+        if (isAnswered) return;
+        isAnswered = true;
+        btnNo.classList.add('hidden-btn');
+        btnNo.disabled = true;
+        btnYes.disabled = true;
+        responseBlock.classList.add('show');
+        btnNo.style.position = '';
+        btnNo.style.left = '';
+        btnNo.style.top = '';
+        btnNo.style.transform = '';
+        btnNo.style.transition = '';
+        playYesSound();
+        setTimeout(fireConfettiHearts, 200);
+      });
+
+      resetBtn.addEventListener('click', function() {
+        resetInvitation();
+      });
+      resetBtnMain.addEventListener('click', function() {
+        resetInvitation();
+      });
+
+      // ---------- Таймер: установка даты ----------
+      setDateTimeBtn.addEventListener('click', function() {
+        const val = dateTimeInput.value;
+        if (!val) {
+          showNotification('Пожалуйста, выберите дату и время!');
+          return;
+        }
+        const date = new Date(val);
+        if (isNaN(date.getTime())) {
+          showNotification('Некорректная дата!');
+          return;
+        }
+        if (date.getTime() <= Date.now()) {
+          showNotification('Дата должна быть в будущем!');
+          return;
+        }
+        startTimer(date);
+        showNotification('✅ Таймер установлен!');
+      });
+
+      clearTimerBtn.addEventListener('click', function() {
+        clearTimer();
+        showNotification('Таймер очищен');
+      });
+
+      // ---------- Настройки: открытие / закрытие ----------
+      settingsToggle.addEventListener('click', openSettingsModal);
+      settingsClose.addEventListener('click', closeSettingsModal);
+      closeSettingsBtn.addEventListener('click', closeSettingsModal);
+      settingsOverlay.addEventListener('click', function(e) {
+        if (e.target === this) closeSettingsModal();
+      });
+
+      // ---------- Фото ----------
+      photoUploadBtn.addEventListener('click', function() {
+        photoInput.click();
+      });
+      photoInput.addEventListener('change', function(e) {
+        if (this.files && this.files[0]) {
+          handlePhotoUpload(this.files[0]);
+        }
+        this.value = '';
+      });
+      photoRemoveBtn.addEventListener('click', function() {
+        updatePhotoDisplay(null);
+        photoInput.value = '';
+      });
+
+      // ---------- Применить настройки ----------
+      applyBtn.addEventListener('click', function() {
+        const data = {
+          title: inputTitle.value.trim() || 'Ты мне очень нравишься',
+          question: inputQuestion.value.trim() || 'Пойдёшь со мной на свидание?',
+          name: inputName.value.trim(),
+          btnYes: inputBtnYes.value.trim() || '💖 Да!',
+          btnNo: inputBtnNo.value.trim() || '😅 Нет',
+          mainEmoji: inputMainEmoji.value.trim() || '💌',
+          yesEmoji: inputYesEmoji.value.trim() || '💖',
+          responseText: inputResponseText.value.trim() || 'Ура! Я так рад(а)! ❤️‍🔥',
+          extraText: inputExtraText.value.trim() || 'Ты сделала мой день! 🌟',
+          theme: themeSelect.value,
+          font: fontSelect.value,
+          showHearts: showHearts.checked,
+          photoData: currentPhotoData
+        };
+        applyCustomization(data);
+        if (isAnswered) resetInvitation();
+        closeSettingsModal();
+      });
+
+      // ---------- Случайная настройка ----------
+      randomBtn.addEventListener('click', randomSettings);
+
+      // ---------- Сброс настроек ----------
+      resetSettingsBtn.addEventListener('click', resetToDefaults);
+
+      // ---------- Инициализация ----------
+      loadSettings();
+      applySettingsFromURL();
+
+      // ---------- Дополнительно: ресайз ----------
+      let resizeTimeout;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          if (!isAnswered && !btnNo.classList.contains('hidden-btn')) {
+            btnNo.style.position = '';
+            btnNo.style.left = '';
+            btnNo.style.top = '';
+            btnNo.style.transform = '';
+            btnNo.style.transition = '';
+          }
+        }, 300);
+      });
+
+      document.addEventListener('mousemove', function() {
+        if (!isAnswered && btnNo.style.position === 'absolute') {
+          const card = document.querySelector('.invitation-card');
+          const cardRect = card.getBoundingClientRect();
+          const btnRect = btnNo.getBoundingClientRect();
+          if (btnRect.left < cardRect.left - 20 || btnRect.right > cardRect.right + 20 ||
+              btnRect.top < cardRect.top - 20 || btnRect.bottom > cardRect.bottom + 20) {
+            btnNo.style.position = '';
+            btnNo.style.left = '';
+            btnNo.style.top = '';
+            btnNo.style.transform = '';
+            btnNo.style.transition = '';
+          }
+        }
+      }, { passive: true });
+
+      // Переопределение resetInvitation для полной очистки
+      const originalReset = resetInvitation;
+      resetInvitation = function() {
+        originalReset();
+        btnNo.style.position = '';
+        btnNo.style.left = '';
+        btnNo.style.top = '';
+        btnNo.style.transform = '';
+        btnNo.style.transition = '';
+        btnNo.style.opacity = '';
+        btnNo.style.pointerEvents = '';
+        btnNo.classList.remove('hidden-btn');
+        btnNo.disabled = false;
+        btnYes.disabled = false;
+        responseBlock.classList.remove('show');
+        buttonGroup.style.display = 'flex';
+        isAnswered = false;
+        clearTimer();
+        dateTimeInput.value = '';
+      };
+      resetBtn.onclick = resetInvitation;
+      resetBtnMain.onclick = resetInvitation;
+
+      btnNo.addEventListener('focus', function() {
+        if (!isAnswered) this.blur();
+      });
+
+      console.log('❤️ Приглашение с календарём, таймером и звуком загружено!');
+      console.log('💡 Попробуйте ввести на клавиатуре: love');
+      console.log('📅 После нажатия "Да" выберите дату свидания!');
+    })();
+  </script>
+</body>
+</html>
